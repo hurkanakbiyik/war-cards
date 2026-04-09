@@ -1,0 +1,303 @@
+/* ============================================================
+   public/css/main.css – Global design system
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  /* Background palette */
+  --bg-deep:       #060a10;
+  --bg-dark:       #0d1520;
+  --bg-mid:        #121d2e;
+  --bg-panel:      #161f30;
+  --bg-card:       #1a2540;
+  --bg-hover:      #1f2d48;
+
+  /* Accent palette */
+  --green-dark:    #1a3d22;
+  --green-mid:     #2d6a3a;
+  --green-bright:  #4ade80;
+  --green-glow:    rgba(74, 222, 128, 0.4);
+
+  --amber:         #f59e0b;
+  --amber-dark:    #b45309;
+  --amber-glow:    rgba(245, 158, 11, 0.4);
+
+  --red:           #ef4444;
+  --red-dark:      #991b1b;
+  --red-glow:      rgba(239, 68, 68, 0.4);
+
+  --blue:          #3b82f6;
+  --blue-glow:     rgba(59, 130, 246, 0.3);
+
+  --purple:        #a855f7;
+  --purple-glow:   rgba(168, 85, 247, 0.3);
+
+  --orange:        #f97316;
+  --orange-glow:   rgba(249, 115, 22, 0.3);
+
+  /* Text */
+  --text-primary:  #e2e8f0;
+  --text-muted:    #64748b;
+  --text-dim:      #334155;
+
+  /* Borders */
+  --border:        #1e2d42;
+  --border-bright: #2d4a6e;
+
+  /* Card type colors */
+  --col-infantry:   #3d7a4e;
+  --col-armor:      #8b6914;
+  --col-air:        #1d5fa6;
+  --col-support:    #6b21a8;
+  --col-special_ops:#b34712;
+
+  /* Shadows / glows */
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+
+  /* Fonts */
+  --font-display: 'Orbitron', sans-serif;
+  --font-ui:      'Rajdhani', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Typography ─────────────────────────────────────────────── */
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.05em; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.2rem, 3vw, 1.8rem); }
+h3 { font-size: 1.1rem; }
+
+p { line-height: 1.6; color: var(--text-primary); }
+
+a { color: var(--green-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Utility Classes ─────────────────────────────────────────── */
+.text-muted   { color: var(--text-muted); }
+.text-green   { color: var(--green-bright); }
+.text-amber   { color: var(--amber); }
+.text-red     { color: var(--red); }
+.text-blue    { color: var(--blue); }
+.font-display { font-family: var(--font-display); }
+.font-ui      { font-family: var(--font-ui); }
+
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.items-center{ align-items: center; }
+.justify-center { justify-content: center; }
+.gap-2       { gap: 0.5rem; }
+.gap-4       { gap: 1rem; }
+.gap-6       { gap: 1.5rem; }
+.w-full      { width: 100%; }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #1a7a3a 0%, #2d9e52 100%);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(45, 158, 82, 0.3);
+}
+.btn-primary:hover { box-shadow: 0 0 30px rgba(45, 158, 82, 0.5); }
+
+.btn-danger {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  color: #fff;
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+}
+.btn-ghost:hover { border-color: var(--green-bright); color: var(--green-bright); }
+
+.btn-amber {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  color: #fff;
+  box-shadow: 0 0 20px var(--amber-glow);
+}
+
+.btn-lg {
+  padding: 0.85rem 2rem;
+  font-size: 1.15rem;
+}
+
+/* ── Input ───────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background: var(--bg-mid);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--green-bright);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+.input::placeholder { color: var(--text-muted); }
+
+/* ── Panel / Card ────────────────────────────────────────────── */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* ── Badge ───────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-infantry   { background: rgba(61,122,78,0.25);  color: #4ade80; border: 1px solid #3d7a4e; }
+.badge-armor      { background: rgba(139,105,20,0.25); color: #fbbf24; border: 1px solid #8b6914; }
+.badge-air        { background: rgba(29,95,166,0.25);  color: #60a5fa; border: 1px solid #1d5fa6; }
+.badge-support    { background: rgba(107,33,168,0.25); color: #c084fc; border: 1px solid #6b21a8; }
+.badge-special_ops{ background: rgba(179,71,18,0.25);  color: #fb923c; border: 1px solid #b34712; }
+
+/* ── Toast notification ──────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--green-bright);
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  max-width: 320px;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+  box-shadow: var(--shadow-md);
+}
+.toast.error { border-left-color: var(--red); }
+.toast.warning { border-left-color: var(--amber); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(40px); }
+}
+
+/* ── HP Bar ──────────────────────────────────────────────────── */
+.hp-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-dark);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #15803d, #4ade80);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+.hp-bar-fill.low  { background: linear-gradient(90deg, #991b1b, #ef4444); }
+.hp-bar-fill.mid  { background: linear-gradient(90deg, #92400e, #f59e0b); }
+
+/* ── Supply gem row ──────────────────────────────────────────── */
+.supply-gems {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.supply-gem {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-bright);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.supply-gem.filled {
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber-glow);
+}
+
+/* ── Tactical grid pattern (used on battle board bg) ─────────── */
+.tac-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Responsive helpers ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .btn { font-size: 0.9rem; padding: 0.55rem 1rem; }
+  .panel { padding: 1rem; }
+}

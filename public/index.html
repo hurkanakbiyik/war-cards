@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>War Cards — Military 1v1 Card Game</title>
+  <meta name="description" content="Deploy tanks, infantry, helicopters and special ops units in this military-themed 1v1 online card game. Build your deck and destroy the enemy Command Post." />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    /* ── Landing page specific ─────────────────────────── */
+    body {
+      background: radial-gradient(ellipse at 20% 80%, rgba(29,95,166,0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 20%, rgba(45,106,58,0.08) 0%, transparent 50%),
+                  var(--bg-deep);
+      overflow-y: auto;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74,222,128,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,222,128,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+      animation: gridScroll 40s linear infinite;
+    }
+    @keyframes gridScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 60px 60px; }
+    }
+
+    .page-container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 3rem 0 2.5rem;
+    }
+    .hero-logo {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 20px rgba(74,222,128,0.4));
+    }
+    .hero h1 {
+      background: linear-gradient(135deg, #4ade80 0%, #a3e635 40%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── Divider ─────────────────────────────────────────── */
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+      margin: 1.5rem auto;
+    }
+
+    /* ── Main card layout ────────────────────────────────── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+    }
+    .panel-header span { font-size: 1.2rem; }
+
+    .input-group { margin-bottom: 1rem; }
+    .input-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── Name row ────────────────────────────────────────── */
+    #name-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    #name-panel .name-icon { font-size: 1.8rem; }
+    #name-panel .name-fields { flex: 1; }
+    #name-panel .name-fields h3 {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── Room code display ───────────────────────────────── */
+    .room-code-box {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.3);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+    .room-code-box.visible { display: block; }
+    .room-code-label {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+    .room-code-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--amber);
+      letter-spacing: 0.25em;
+    }
+    .room-code-help { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+    /* ── Deck status strip ───────────────────────────────── */
+    .deck-status {
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .deck-status .ds-info {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+    }
+    .deck-status .ds-count { font-weight: 700; color: var(--green-bright); }
+    .deck-status.no-deck .ds-count { color: var(--amber); }
+
+    /* ── Features strip ──────────────────────────────────── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 600px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    .feature-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .feature-name {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-bright);
+      margin-bottom: 0.2rem;
+    }
+    .feature-desc { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* ── Error state ─────────────────────────────────────── */
+    .field-error {
+      font-size: 0.75rem;
+      color: var(--red);
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div class="page-container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-logo">🎖️</div>
+      <h1>WAR CARDS</h1>
+      <p class="hero-sub">Military 1v1 Online Card Game</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Player Name -->
+    <div id="name-panel">
+      <div class="name-icon">👤</div>
+      <div class="name-fields">
+        <h3>Callsign</h3>
+        <input type="text" id="player-name" class="input" placeholder="Enter your name..." maxlength="20" autocomplete="off" />
+        <div id="name-error" class="field-error">Please enter a name before proceeding.</div>
+      </div>
+    </div>
+
+    <!-- Deck status -->
+    <div class="deck-status" id="deck-status-bar">
+      <div class="ds-info">
+        Deck: <span class="ds-count" id="deck-count-display">Default (20 cards)</span>
+      </div>
+      <a href="deck-builder.html" class="btn btn-ghost" style="padding:0.35rem 0.85rem;font-size:0.8rem;">
+        ✏️ Build Deck
+      </a>
+    </div>
+
+    <!-- Main action grid -->
+    <div class="main-grid">
+      <!-- Create Room -->
+      <div class="panel">
+        <div class="panel-header"><span>🏠</span> Create Room</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">
+          Start a new game and share the room code with a friend.
+        </p>
+        <button id="btn-create" class="btn btn-primary w-full btn-lg">
+          ⚔️ Create Game
+        </button>
+        <div class="room-code-box" id="create-code-box">
+          <div class="room-code-label">📡 Room Code — Share this with your opponent</div>
+          <div class="room-code-value" id="created-room-code">—</div>
+          <div class="room-code-help">Waiting for opponent to join…</div>
+        </div>
+      </div>
+
+      <!-- Join Room -->
+      <div class="panel">
+        <div class="panel-header"><span>🔗</span> Join Room</div>
+        <div class="input-group">
+          <label class="input-label" for="join-code">Room Code</label>
+          <input type="text" id="join-code" class="input" placeholder="Enter 4-char code…" maxlength="4"
+            style="text-transform:uppercase;letter-spacing:0.2em;font-family:var(--font-display);font-size:1.1rem;" />
+          <div id="join-error" class="field-error"></div>
+        </div>
+        <button id="btn-join" class="btn btn-amber w-full btn-lg">
+          🚀 Join Game
+        </button>
+      </div>
+    </div>
+
+    <!-- Feature highlights -->
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon">🪖</div>
+        <div class="feature-name">Infantry</div>
+        <div class="feature-desc">Versatile ground troops with entrench & recon</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-name">Armor</div>
+        <div class="feature-desc">Heavy tanks with crushing attack power</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚁</div>
+        <div class="feature-name">Air</div>
+        <div class="feature-desc">Helicopters with air superiority & stealth</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👻</div>
+        <div class="feature-name">Special Ops</div>
+        <div class="feature-desc">Stealth units that strike from the shadows</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lobby.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deck Builder — War Cards</title>
+  <meta name="description" content="Build your 20-card military deck. Choose from infantry, armor, air, special ops and support cards." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <style>
+    body {
+      overflow: hidden;
+      height: 100vh;
+      background: var(--bg-deep);
+    }
+
+    /* ── Layout ─────────────────────────────────────────── */
+    #db-root {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Top bar ─────────────────────────────────────────── */
+    #db-topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    #db-topbar h1 {
+      font-size: 1.2rem;
+      color: var(--green-bright);
+      margin-right: auto;
+    }
+    #db-topbar .back-link {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    #db-topbar .back-link:hover { color: var(--text-primary); }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      background: var(--bg-mid);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .filter-tab:hover { color: var(--text-primary); border-color: var(--border-bright); }
+    .filter-tab.active { background: var(--bg-hover); color: #fff; }
+    .filter-tab[data-type="all"].active     { border-color: var(--text-muted); }
+    .filter-tab[data-type="infantry"].active { border-color: var(--col-infantry); color: #4ade80; background: rgba(61,122,78,0.15); }
+    .filter-tab[data-type="armor"].active    { border-color: var(--col-armor); color: #fbbf24; background: rgba(139,105,20,0.15); }
+    .filter-tab[data-type="air"].active      { border-color: var(--col-air); color: #60a5fa; background: rgba(29,95,166,0.15); }
+    .filter-tab[data-type="support"].active  { border-color: var(--col-support); color: #c084fc; background: rgba(107,33,168,0.15); }
+    .filter-tab[data-type="special_ops"].active { border-color: var(--col-special_ops); color: #fb923c; background: rgba(179,71,18,0.15); }
+
+    /* ── Card gallery ────────────────────────────────────── */
+    #card-gallery {
+      overflow-y: auto;
+      padding: 1.2rem 1.5rem;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery-card-wrap {
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-card-wrap .copy-count {
+      position: absolute;
+      bottom: -6px; right: -6px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      color: #000;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-deep);
+      z-index: 3;
+    }
+    .gallery-card-wrap.maxed .copy-count {
+      background: var(--amber);
+    }
+
+    /* Card tooltip positioned better in gallery */
+    .gallery-card-wrap .card-tooltip {
+      bottom: auto;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+    }
+
+    /* ── Deck panel ──────────────────────────────────────── */
+    #deck-panel {
+      border-left: 1px solid var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #deck-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    #deck-header h2 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .deck-count-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .deck-count-text {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .deck-count-text.valid { color: var(--green-bright); }
+    .deck-count-text.invalid { color: var(--amber); }
+    .deck-progress {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-dark);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .deck-progress-fill {
+      height: 100%;
+      background: var(--green-bright);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    .deck-progress-fill.invalid { background: var(--amber); }
+
+    #deck-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .deck-entry {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+    .deck-entry:hover { background: var(--bg-hover); border-color: var(--border); }
+    .deck-entry .de-cost {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #1e40af;
+      border: 1px solid #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .deck-entry .de-name {
+      flex: 1;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .deck-entry .de-copies {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .deck-entry .de-remove {
+      font-size: 0.7rem;
+      color: var(--red);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .deck-entry:hover .de-remove { opacity: 1; }
+
+    /* Type dot */
+    .de-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    #deck-footer {
+      padding: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    #save-status {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      min-height: 1rem;
+    }
+    #save-status.saved { color: var(--green-bright); }
+  </style>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div id="db-root">
+    <!-- Top bar -->
+    <div id="db-topbar">
+      <h1>🗂️ DECK BUILDER</h1>
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-type="all">All</button>
+        <button class="filter-tab" data-type="infantry">🪖 Infantry</button>
+        <button class="filter-tab" data-type="armor">🛡️ Armor</button>
+        <button class="filter-tab" data-type="air">🚁 Air</button>
+        <button class="filter-tab" data-type="support">🔧 Support</button>
+        <button class="filter-tab" data-type="special_ops">👻 Special Ops</button>
+      </div>
+      <a href="index.html" class="back-link">← Back to Lobby</a>
+    </div>
+
+    <!-- Card gallery -->
+    <div id="card-gallery">
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+
+    <!-- Deck panel -->
+    <div id="deck-panel">
+      <div id="deck-header">
+        <h2>🃏 My Deck</h2>
+        <div class="deck-count-bar">
+          <span class="deck-count-text invalid" id="deck-count">0 / 20</span>
+          <div class="deck-progress">
+            <div class="deck-progress-fill invalid" id="deck-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div id="deck-list">
+        <!-- Deck entries injected by JS -->
+      </div>
+      <div id="deck-footer">
+        <button id="btn-save-deck" class="btn btn-primary w-full">💾 Save Deck</button>
+        <button id="btn-clear-deck" class="btn btn-ghost w-full" style="font-size:0.8rem;">🗑️ Clear Deck</button>
+        <div id="save-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/deckBuilder.js"></script>
+</body>
+</html>

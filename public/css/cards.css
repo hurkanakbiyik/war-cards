@@ -1,0 +1,391 @@
+/* ============================================================
+   public/css/cards.css – Card component styles
+   ============================================================ */
+
+/* ── Base Card ───────────────────────────────────────────────── */
+.card {
+  position: relative;
+  width: 110px;
+  height: 160px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s;
+  user-select: none;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+/* ── Card size variants ────────────────────────────────────────── */
+.card.card-sm {
+  width: 88px;
+  height: 128px;
+}
+.card.card-lg {
+  width: 140px;
+  height: 200px;
+}
+.card.card-gallery {
+  width: 130px;
+  height: 185px;
+}
+
+/* ── Card inner layout ─────────────────────────────────────────── */
+.card-inner {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── Card art area ──────────────────────────────────────────────── */
+.card-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.card.card-sm .card-art { font-size: 2rem; }
+.card.card-lg .card-art { font-size: 3.4rem; }
+
+.card-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.12), transparent 70%);
+}
+
+/* Shimmer hover effect */
+.card-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255,255,255,0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.card:hover .card-art::after { transform: translateX(100%); }
+
+/* ── Card bottom info ────────────────────────────────────────── */
+.card-info {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+
+.card-name {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.card.card-lg .card-name { font-size: 0.8rem; }
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-stat {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.card.card-lg .card-stat { font-size: 0.9rem; }
+.stat-atk { color: #fbbf24; }
+.stat-hp  { color: #4ade80; }
+.stat-hp.damaged { color: #f87171; }
+
+/* ── Cost gem (top-left corner) ──────────────────────────────── */
+.card-cost {
+  position: absolute;
+  top: 5px; left: 5px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1e40af, #1d4ed8);
+  border: 2px solid #60a5fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(59,130,246,0.6);
+  z-index: 2;
+}
+.card.card-lg .card-cost { width: 28px; height: 28px; font-size: 0.9rem; top: 7px; left: 7px; }
+
+/* ── Type indicator (colored top strip) ─────────────────────── */
+.card-type-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* ── Keyword badges (bottom overlay) ────────────────────────── */
+.card-keywords {
+  position: absolute;
+  top: 5px; right: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+}
+.kw-icon {
+  width: 16px; height: 16px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(2px);
+}
+
+/* ── Type colors ─────────────────────────────────────────────── */
+.card[data-type="infantry"] .card-inner  { background: linear-gradient(160deg, #0f2d18 0%, #1a3d22 60%, #0a1f10 100%); }
+.card[data-type="infantry"] .card-type-strip { background: var(--col-infantry); }
+.card[data-type="infantry"] .card-art    { color: #4ade80; }
+.card[data-type="infantry"]              { border-color: #2d6a3a; }
+
+.card[data-type="armor"] .card-inner  { background: linear-gradient(160deg, #2a1f0a 0%, #3d2d10 60%, #1f1608 100%); }
+.card[data-type="armor"] .card-type-strip { background: var(--col-armor); }
+.card[data-type="armor"] .card-art    { color: #fbbf24; }
+.card[data-type="armor"]              { border-color: #8b6914; }
+
+.card[data-type="air"] .card-inner  { background: linear-gradient(160deg, #071830 0%, #0d274d 60%, #050f1f 100%); }
+.card[data-type="air"] .card-type-strip { background: var(--col-air); }
+.card[data-type="air"] .card-art    { color: #60a5fa; }
+.card[data-type="air"]              { border-color: #1d5fa6; }
+
+.card[data-type="support"] .card-inner  { background: linear-gradient(160deg, #1f0a30 0%, #2d1048 60%, #130620 100%); }
+.card[data-type="support"] .card-type-strip { background: var(--col-support); }
+.card[data-type="support"] .card-art    { color: #c084fc; }
+.card[data-type="support"]              { border-color: #6b21a8; }
+
+.card[data-type="special_ops"] .card-inner  { background: linear-gradient(160deg, #2a1408 0%, #3d1e0c 60%, #1a0d05 100%); }
+.card[data-type="special_ops"] .card-type-strip { background: var(--col-special_ops); }
+.card[data-type="special_ops"] .card-art    { color: #fb923c; }
+.card[data-type="special_ops"]              { border-color: #b34712; }
+
+/* ── Card states ─────────────────────────────────────────────── */
+.card:hover {
+  transform: translateY(-8px) scale(1.04);
+  z-index: 10;
+}
+
+.card.selected {
+  transform: translateY(-12px) scale(1.06);
+  filter: brightness(1.2);
+  z-index: 20;
+}
+.card[data-type="infantry"].selected  { box-shadow: 0 0 20px var(--green-glow), 0 0 40px rgba(45,106,58,0.4); }
+.card[data-type="armor"].selected     { box-shadow: 0 0 20px var(--amber-glow), 0 0 40px rgba(139,105,20,0.4); }
+.card[data-type="air"].selected       { box-shadow: 0 0 20px var(--blue-glow),  0 0 40px rgba(29,95,166,0.4); }
+.card[data-type="support"].selected   { box-shadow: 0 0 20px var(--purple-glow),0 0 40px rgba(107,33,168,0.4); }
+.card[data-type="special_ops"].selected { box-shadow: 0 0 20px var(--orange-glow),0 0 40px rgba(179,71,18,0.4); }
+
+.card.unplayable {
+  filter: brightness(0.45) saturate(0.3);
+  cursor: not-allowed;
+}
+
+.card.exhausted {
+  filter: brightness(0.5) saturate(0.2);
+}
+
+.card.can-attack {
+  animation: readyPulse 2s ease-in-out infinite;
+}
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(74,222,128,0.3); }
+  50%       { box-shadow: 0 0 16px rgba(74,222,128,0.7), 0 0 30px rgba(74,222,128,0.3); }
+}
+
+.card.can-be-targeted {
+  animation: targetPulse 1s ease-in-out infinite;
+  cursor: crosshair;
+}
+@keyframes targetPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(239,68,68,0.4); }
+  50%       { box-shadow: 0 0 20px rgba(239,68,68,0.8), 0 0 40px rgba(239,68,68,0.3); }
+}
+
+.card.attacking {
+  animation: attackSwing 0.4s ease forwards;
+}
+@keyframes attackSwing {
+  0%   { transform: translateY(-4px); }
+  30%  { transform: translateY(-4px) translateX(40px) scale(1.1); }
+  60%  { transform: translateY(-4px) translateX(10px); }
+  100% { transform: translateY(-4px); }
+}
+
+.card.opponent .attacking {
+  animation: attackSwingRev 0.4s ease forwards;
+}
+@keyframes attackSwingRev {
+  0%   { transform: translateY(4px); }
+  30%  { transform: translateY(4px) translateX(-40px) scale(1.1); }
+  60%  { transform: translateY(4px) translateX(-10px); }
+  100% { transform: translateY(4px); }
+}
+
+/* ── Damage float animation ──────────────────────────────────── */
+.dmg-float {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #ef4444;
+  text-shadow: 0 0 10px rgba(239,68,68,0.8);
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp 0.8s ease forwards;
+}
+.dmg-float.heal { color: #4ade80; text-shadow: 0 0 10px rgba(74,222,128,0.8); }
+@keyframes floatUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1.2); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.8); }
+}
+
+/* ── Death animation ─────────────────────────────────────────── */
+.card.dying {
+  animation: cardDie 0.5s ease forwards;
+}
+@keyframes cardDie {
+  0%   { transform: scale(1); opacity: 1; filter: brightness(1); }
+  50%  { transform: scale(1.2) rotate(5deg); filter: brightness(2) saturate(0); }
+  100% { transform: scale(0) rotate(15deg); opacity: 0; }
+}
+
+/* ── Entrance animations ─────────────────────────────────────── */
+.card.drop-in {
+  animation: dropIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes dropIn {
+  0% { transform: scale(1.5) translateY(-50px); opacity: 0; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+  100% { transform: scale(1) translateY(0); opacity: 1; box-shadow: none; }
+}
+
+.card.draw-in {
+  animation: drawIn 0.3s ease-out;
+}
+@keyframes drawIn {
+  0% { transform: translateX(50px) translateY(50px) rotate(10deg); opacity: 0; }
+  100% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 1; }
+}
+
+
+/* ── Card back ───────────────────────────────────────────────── */
+.card-back {
+  width: 88px;
+  height: 128px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d1520 25%, #1a2540 50%, #0d1520 75%);
+  border: 2px solid var(--border-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 5px,
+    rgba(255,255,255,0.02) 5px,
+    rgba(255,255,255,0.02) 10px
+  );
+}
+
+/* ── Detail tooltip (shown on hover in gallery/hand) ────────── */
+.card-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 0.75rem;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: var(--shadow-lg);
+}
+.card:hover .card-tooltip { opacity: 1; }
+.card-tooltip .tt-name {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.card-tooltip .tt-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}
+.card-tooltip .tt-flavor {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ── Entrench shield icon overlay ────────────────────────────── */
+.card.is-entrench::after {
+  content: '🛡';
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  filter: drop-shadow(0 0 4px rgba(74,222,128,0.8));
+  pointer-events: none;
+}
+
+/* ── Disabled overlay ────────────────────────────────────────── */
+.card.disabled-unit {
+  filter: brightness(0.4) saturate(0) hue-rotate(200deg);
+}
+.card.disabled-unit::before {
+  content: '⚡';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: rgba(239,68,68,0.15);
+  z-index: 5;
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle — War Cards</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- ── Waiting / lobby overlay ────────────────────────── -->
+  <div id="waiting-overlay">
+    <div class="waiting-content">
+      <div style="font-size:3rem;margin-bottom:1rem;">🎖️</div>
+      <h2 style="font-family:var(--font-display);color:var(--green-bright);margin-bottom:0.5rem;">WAR CARDS</h2>
+      <p class="text-muted" style="margin-bottom:1rem;" id="waiting-msg">Connecting to server…</p>
+      <div class="room-code-display" id="room-code-display" style="display:none;"></div>
+      <p class="text-muted" style="margin-top:1rem;" id="waiting-sub"></p>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:1.5rem;">
+        <div class="pulse-dot"></div>
+        <div class="pulse-dot"></div>
+        <div class="pulse-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Game Over overlay ───────────────────────────────── -->
+  <div id="game-over-overlay">
+    <div class="game-over-panel">
+      <div class="game-over-icon" id="go-icon">🏆</div>
+      <div class="game-over-title" id="go-title">VICTORY</div>
+      <div class="game-over-sub" id="go-sub">Well played, Commander!</div>
+      <div style="display:flex;gap:0.75rem;justify-content:center;">
+        <a href="index.html" class="btn btn-primary btn-lg">🏠 Main Menu</a>
+        <button id="btn-copy-replay" class="btn btn-ghost btn-lg" style="display:none;">📋 Copy Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Turn Banner ───────────────────────────────────────── -->
+  <div id="turn-banner">
+    <div class="banner-bg"></div>
+    <span id="turn-banner-text" style="position:relative;z-index:1;">YOUR TURN</span>
+  </div>
+
+  <!-- ── Action hint ─────────────────────────────────────── -->
+  <div id="action-hint"></div>
+
+  <!-- ── Combat log ─────────────────────────────────────── -->
+  <div id="combat-log"></div>
+
+  <!-- ── Main game root ─────────────────────────────────── -->
+  <div id="game-root" style="display:none;">
+
+    <!-- Opponent top bar -->
+    <div id="opponent-bar">
+      <div class="player-name" id="opp-name">Opponent</div>
+      <div class="hp-section">
+        <div class="hp-label">COMMAND POST <span id="opp-hp-val" style="font-family:var(--font-display);color:var(--red);">30</span> / 30</div>
+        <div class="hp-bar-wrap"><div class="hp-bar-fill" id="opp-hp-bar" style="width:100%"></div></div>
+      </div>
+      <div class="deck-count">📦 <span id="opp-deck-count">20</span></div>
+      <div class="hand-count">🃏 <span id="opp-hand-count">0</span> cards</div>
+    </div>
+
+    <!-- Opponent hand (card backs) -->
+    <div id="opponent-hand-area"></div>
+
+    <!-- Battlefield -->
+    <div id="battlefield">
+      <!-- Left HQ indicators -->
+      <div id="hq-indicators">
+        <div class="hq-indicator enemy">
+          <div class="hq-icon">🔴</div>
+          <div class="hq-hp" id="hq-opp-hp">30</div>
+          <div style="font-size:0.55rem;color:var(--text-dim);">ENEMY HQ</div>
+        </div>
+        <div class="hq-indicator mine">
+          <div class="hq-icon">🟢</div>
+          <div class="hq-hp" id="hq-my-hp">30</div>
+          <div style="font-size:0.55rem;color:var(--text-dim);">MY HQ</div>
+        </div>
+      </div>
+
+      <!-- Opponent board -->
+      <div id="opponent-board" class="board-zone">
+        <!-- Units injected by JS -->
+      </div>
+
+      <!-- Center divider -->
+      <div id="center-divider">
+        <div id="turn-badge">⏳ Waiting…</div>
+        <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
+        <div id="turn-number" class="text-muted">Turn 1</div>
+        <button id="btn-end-turn" class="btn btn-amber" disabled>End Turn ▶</button>
+      </div>
+
+      <!-- Player board -->
+      <div id="player-board" class="board-zone">
+        <!-- Units injected by JS -->
+      </div>
+    </div>
+
+    <!-- Player bottom bar -->
+    <div id="player-bar">
+      <div class="player-name" id="my-name">You</div>
+      <div class="hp-section">
+        <div class="hp-label">COMMAND POST <span id="my-hp-val" style="font-family:var(--font-display);color:var(--green-bright);">30</span> / 30</div>
+        <div class="hp-bar-wrap"><div class="hp-bar-fill" id="my-hp-bar" style="width:100%"></div></div>
+      </div>
+      <div class="supply-section">
+        <div class="supply-label">SUPPLY</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <div class="supply-count" id="supply-count">0/0</div>
+          <div class="supply-gems" id="supply-gems"></div>
+        </div>
+      </div>
+      <div class="deck-count">📦 <span id="my-deck-count">20</span></div>
+    </div>
+
+    <!-- Player hand -->
+    <div id="player-hand-area"></div>
+
+  </div><!-- #game-root -->
+
+  <script src="js/game.js"></script>
+</body>
+</html>
